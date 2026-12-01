@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-11-22",
+  "as_of": "2026-11-29",
   "source": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)",
-  "generated_at": "2026-11-24T00:18:12+00:00",
-  "snapshot_id": "2026-11-22",
+  "generated_at": "2026-12-01T12:02:15+00:00",
+  "snapshot_id": "2026-11-29",
   "product": "RCFE Deal Room Market Watch",
   "rule": "Licensee names with 3 or more LICENSED facilities. Names are matched after trimming, collapsing repeated spaces and ignoring upper/lower case; no other merging is done. A licensee name that is also an administrator's name is counted but shown as withheld.",
   "scope": "all",
@@ -2450,6 +2450,23 @@
       "licensed_beds": 26,
       "counties": [
         "SACRAMENTO"
+      ],
+      "statuses": {
+        "LICENSED": 3
+      }
+    },
+    {
+      "licensee": "LOVEBIRD SENIOR LIVING INC",
+      "licensee_withheld": false,
+      "name_variants": [
+        "LOVEBIRD SENIOR LIVING INC"
+      ],
+      "licensed_homes": 3,
+      "licensed_homes_small": 3,
+      "licensed_homes_large": 0,
+      "licensed_beds": 18,
+      "counties": [
+        "LOS ANGELES"
       ],
       "statuses": {
         "LICENSED": 3
