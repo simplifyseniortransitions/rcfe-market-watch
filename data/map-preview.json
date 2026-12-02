@@ -1,15 +1,15 @@
 {
  "title": "California RCFE Market Map",
- "as_of": "2026-11-22",
- "processed_at": "2026-11-24T01:51:25+00:00",
+ "as_of": "2026-11-29",
+ "processed_at": "2026-12-02T01:20:40+00:00",
  "refresh": "Refreshed weekly when CDSS posts its updated facility file.",
  "source": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)",
  "verify": "Verify a facility's current license directly with the California Department of Social Services.",
  "scope": "Active licenses (Licensed and On probation), all RCFE types including CCRCs",
  "county_rule": "County is where the home is located. The Market tab uses the county label in the CDSS file, so a few county counts differ slightly.",
  "statewide": {
-  "facilities": 8657,
-  "licensed_capacity": 213625,
+  "facilities": 8656,
+  "licensed_capacity": 213614,
   "counties_with_facilities": 49
  },
  "counties": [
@@ -69,8 +69,8 @@
   },
   {
    "county": "FRESNO",
-   "facilities": 297,
-   "licensed_capacity": 5711,
+   "facilities": 298,
+   "licensed_capacity": 5717,
    "capacity_not_listed": 0
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "county": "KERN",
-   "facilities": 150,
-   "licensed_capacity": 2948,
+   "facilities": 149,
+   "licensed_capacity": 2942,
    "capacity_not_listed": 0
   },
   {
@@ -124,7 +124,7 @@
   {
    "county": "LOS ANGELES",
    "facilities": 1917,
-   "licensed_capacity": 45334,
+   "licensed_capacity": 45337,
    "capacity_not_listed": 0
   },
   {
@@ -213,8 +213,8 @@
   },
   {
    "county": "SACRAMENTO",
-   "facilities": 693,
-   "licensed_capacity": 11087,
+   "facilities": 692,
+   "licensed_capacity": 10993,
    "capacity_not_listed": 0
   },
   {
@@ -232,7 +232,7 @@
   {
    "county": "SAN DIEGO",
    "facilities": 614,
-   "licensed_capacity": 22308,
+   "licensed_capacity": 22388,
    "capacity_not_listed": 0
   },
   {
@@ -297,8 +297,8 @@
   },
   {
    "county": "SOLANO",
-   "facilities": 168,
-   "licensed_capacity": 3286,
+   "facilities": 169,
+   "licensed_capacity": 3292,
    "capacity_not_listed": 0
   },
   {
@@ -315,8 +315,8 @@
   },
   {
    "county": "SUTTER",
-   "facilities": 8,
-   "licensed_capacity": 432,
+   "facilities": 7,
+   "licensed_capacity": 426,
    "capacity_not_listed": 0
   },
   {
@@ -386,8 +386,8 @@
      "tied": false,
      "city": "Los Angeles",
      "county": "LOS ANGELES",
-     "facilities": 931,
-     "licensed_capacity": 17861
+     "facilities": 930,
+     "licensed_capacity": 17858
     },
     {
      "rank": 2,
@@ -402,8 +402,8 @@
      "tied": false,
      "city": "Fresno",
      "county": "FRESNO",
-     "facilities": 174,
-     "licensed_capacity": 4108
+     "facilities": 175,
+     "licensed_capacity": 4114
     },
     {
      "rank": 4,
@@ -428,8 +428,8 @@
      "tied": false,
      "city": "Los Angeles",
      "county": "LOS ANGELES",
-     "facilities": 931,
-     "licensed_capacity": 17861
+     "facilities": 930,
+     "licensed_capacity": 17858
     },
     {
      "rank": 2,
@@ -444,8 +444,8 @@
      "tied": false,
      "city": "Fresno",
      "county": "FRESNO",
-     "facilities": 174,
-     "licensed_capacity": 4108
+     "facilities": 175,
+     "licensed_capacity": 4114
     },
     {
      "rank": 4,
