@@ -129,6 +129,12 @@ MARKET_WATCH_URL = "https://rcfedealroom.com/market-watch"
 # The free community is not launched yet. Leave None until Dale approves the link.
 COMMUNITY_URL = None
 
+# Automatic publishing of clean weeks (Dale, 2026-12-01). Only active while the repository variable
+# MOVERS_AUTO_PUBLISH is "on". A week with any report-level problem is never published automatically.
+AUTO_ACTOR = "Weekly job (automatic publishing, clean week)"
+STANDING_APPROVAL = ("Dale approved automatic publishing of clean weeks on 2026-12-01: every held record left out; "
+                     "weeks with a report-level problem wait for review. On only while MOVERS_AUTO_PUBLISH is 'on'.")
+
 ANALYTICS_EVENTS = ("weekly_movers_viewed", "weekly_movers_period_changed", "weekly_movers_methodology_viewed",
                     "weekly_movers_news_brief_copied")
 

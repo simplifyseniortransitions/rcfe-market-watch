@@ -220,6 +220,32 @@ jobs:
           git push -q origin HEAD:main
           exit $status
 
+      # Weekly Movers automatic publishing (Dale's standing approval, 2026-12-01). Off unless the repository
+      # variable MOVERS_AUTO_PUBLISH is "on". Only a clean week (no report-level problem) publishes by itself,
+      # with every held record left out; anything else waits for review. It runs last, writes only the Weekly
+      # Movers files, and on any failure last week's published report stays up.
+      - name: Weekly Movers publish (clean weeks only)
+        id: movers_publish
+        if: always() && steps.movers.outcome == 'success' && vars.MOVERS_AUTO_PUBLISH == 'on'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=0
+          python -m pipeline.movers.run publish-if-clean --store private-data/movers --public site/data/weekly-movers || status=$?
+          (cd private-data && git add movers && { git diff --cached --quiet || git commit -q -m "Weekly Movers: automatic publication"; } && git pull -q --rebase origin main && git push -q origin HEAD:main)
+          git add site/data/weekly-movers
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Weekly Movers: automatic publication (${{ steps.download.outputs.file }})"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+            git fetch -q origin gh-pages
+            commit=$(git commit-tree "$(git rev-parse HEAD:site)" -p origin/gh-pages -m "Publish site/ from main $(git rev-parse --short HEAD)")
+            git push -q origin "${commit}:refs/heads/gh-pages"
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages will rebuild on its own."
+          fi
+          exit $status
+
       - name: Summary
         if: always() && steps.decide.outputs.go == 'true'
         run: |

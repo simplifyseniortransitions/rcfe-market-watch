@@ -97,9 +97,11 @@ class Store:
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
 
-    def _log(self, report, actor, action, previous_state, now, acknowledged=False, note="", item=None):
+    def _log(self, report, actor, action, previous_state, now, acknowledged=False, note="", item=None,
+             standing_approval=None):
         c = counts(report)
-        self._append_log({
+        extra = {"standing_approval": standing_approval} if standing_approval else {}
+        self._append_log({**extra,
             "action": action, "user": actor, "at": _now(now), "report_id": report["report_id"],
             "current_snapshot_id": report["current"]["snapshot_id"],
             "previous_snapshot_id": (report.get("previous") or {}).get("snapshot_id"),
@@ -169,14 +171,16 @@ class Store:
         self._log(report, actor, "note", report["state"], now, note=text[:2000])
         return report
 
-    def _transition(self, report, new_state, actor, now, acknowledged=False, note="", action=None):
+    def _transition(self, report, new_state, actor, now, acknowledged=False, note="", action=None,
+                    standing_approval=None):
         old = report["state"]
         if new_state not in ALLOWED[old]:
             raise ReviewError(f"can't move a report from {C.STATE_LABELS[old]} to {C.STATE_LABELS[new_state]}")
         report["state"] = new_state
         report.setdefault("state_history", []).append({"from": old, "to": new_state, "at": _now(now), "user": actor})
         self._save(report)
-        self._log(report, actor, action or new_state, old, now, acknowledged, note)
+        self._log(report, actor, action or new_state, old, now, acknowledged, note,
+                  standing_approval=standing_approval)
 
     def hold(self, rid, actor, note="", now=None):
         if not actor:
@@ -188,13 +192,23 @@ class Store:
             raise ReviewError("a reviewer is required")
         self._transition(self.load(rid), C.REJECTED, actor, now, note=note, action="rejected")
 
-    def approve(self, rid, actor, acknowledged, note="", now=None):
-        """The only way a report becomes Approved. Writes the approved files once and never rewrites them."""
+    def approve(self, rid, actor, acknowledged, note="", now=None, standing_approval=None):
+        """The only way a report becomes Approved. Writes the approved files once and never rewrites them.
+
+        A person approves with acknowledged=True. The weekly job may approve only under Dale's standing approval
+        (automatic publishing of clean weeks), and only a Draft with no report-level problem."""
         if not actor:
             raise ReviewError("a reviewer is required")
-        if acknowledged is not True:
-            raise ReviewError("confirm that you reviewed the report before approving it")
         report = self.load(rid)
+        if standing_approval:
+            if standing_approval != C.STANDING_APPROVAL:
+                raise ReviewError("unknown standing approval")
+            if report["state"] != C.DRAFT or report.get("held_reasons"):
+                raise ReviewError("only a clean Draft can be approved automatically")
+            if any(f.get("held") and report["decisions"].get(f["id"]) == "include" for f in report["findings"]):
+                raise ReviewError("automatic approval never includes a held record")
+        elif acknowledged is not True:
+            raise ReviewError("confirm that you reviewed the report before approving it")
         if report.get("statewide") is None:
             raise ReviewError("this report has no comparison to approve; reject it instead")
         if report["state"] not in (C.DRAFT, C.HELD):
@@ -216,7 +230,8 @@ class Store:
             _write_text(folder / "cards" / f"{name}.svg", svg, exclusive=True)
         report["approved_at"] = when
         report["approved_by"] = actor
-        self._transition(report, C.APPROVED, actor, now, acknowledged, note, action="approved")
+        self._transition(report, C.APPROVED, actor, now, acknowledged, note, action="approved",
+                         standing_approval=standing_approval)
         # A corrected version replaces the report it supersedes.
         if report.get("supersedes"):
             old = self.load(report["supersedes"])

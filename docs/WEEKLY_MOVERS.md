@@ -102,6 +102,19 @@ Every action is appended to `movers/reviews.jsonl`. Each line records the user, 
 current and previous snapshot IDs, previous and new state, included and excluded/held counts, the
 acknowledgment, and the note. The weekly job has no code path that approves.
 
+### Automatic publishing of clean weeks (Dale, 2026-12-01)
+While the repository variable `MOVERS_AUTO_PUBLISH` is `on`, the weekly job's step "Weekly Movers publish
+(clean weeks only)" runs right after the draft step:
+- It publishes this week's report by itself **only** when it is a clean Draft (no report-level problem). Every
+  held record is left out (recorded as excluded), and so is every city or county moved by one.
+- A week held for data review (missing or short file, column changes, unusual statewide swing, etc.) is never
+  published automatically; it waits on the review screen.
+- The approval is recorded under Dale's standing approval (`STANDING_APPROVAL` in `pipeline/movers/config.py`)
+  by "Weekly job (automatic publishing, clean week)", and goes through the same publication checks as a manual one.
+- If anything fails, last week's published report stays up, and the weekly email says so.
+- To stop it: set `MOVERS_AUTO_PUBLISH` to `off` (GitHub → Settings → Secrets and variables → Actions → Variables).
+  A wrong automatic report is fixed the usual way: Create corrected version on the review screen.
+
 ## Output contract (approved artifacts)
 `movers/approved/<source date>/<report id>/`:
 

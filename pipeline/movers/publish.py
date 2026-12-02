@@ -108,9 +108,13 @@ def validate(store, rid):
         problems.append("no approval user")
     if not report.get("approved_at"):
         problems.append("no approval time")
-    ack = [e for e in store.log() if e.get("report_id") == rid and e.get("action") == "approved"
-           and e.get("acknowledged_reviewed") is True and e.get("user") == report.get("approved_by")]
-    if not ack:
+    approvals = [e for e in store.log() if e.get("report_id") == rid and e.get("action") == "approved"
+                 and e.get("user") == report.get("approved_by")]
+    ack = [e for e in approvals if e.get("acknowledged_reviewed") is True]
+    standing = [e for e in approvals if e.get("standing_approval") == C.STANDING_APPROVAL]
+    if standing and report.get("held_reasons"):
+        problems.append("an automatically approved report must have no report-level problems")
+    if not ack and not standing:
         problems.append("no acknowledged approval in the review log")
     cur, prev = report.get("current") or {}, report.get("previous") or {}
     for label, value in (("current snapshot", cur.get("snapshot_id")), ("previous snapshot", prev.get("snapshot_id")),

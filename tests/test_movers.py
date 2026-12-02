@@ -350,9 +350,10 @@ def test_approval_needs_a_reviewer_and_an_acknowledgment(store):  # [23]
         store.set_decision(RID, r["findings"][0]["id"], "exclude", "Reviewer")   # frozen once approved
 
 
-def test_weekly_job_has_no_way_to_approve():  # [23] [29]
+def test_weekly_job_approves_only_clean_weeks_under_the_standing_approval():  # [23] [29]
     src = (ROOT / "pipeline" / "movers" / "run.py").read_text()
-    assert ".approve(" not in src and "public_artifact" not in src
+    # The only approval in the weekly job is the clean-week one, under Dale's standing approval (2026-12-01).
+    assert src.count(".approve(") == 1 and "standing_approval=C.STANDING_APPROVAL" in src and "public_artifact" not in src
     wf = (ROOT / ".github" / "workflows" / "weekly.yml").read_text()
     step = wf[wf.index("- name: Weekly Movers draft"):]
     step = step[:step.index("\n      - name:", 1)]

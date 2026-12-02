@@ -11,6 +11,7 @@ from pipeline.movers import config as C
 from pipeline.movers import publish as P
 from pipeline.movers.run import make_draft
 from pipeline.movers.store import ReviewError, Store
+from tests.conftest import HEADER
 from tests.test_movers import D1, D2, D3, NOW, call, qa, save, week
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -396,14 +397,21 @@ def test_sample_cannot_become_the_current_report(env, tmp_path):  # [31]
     assert "status !== \"approved\" && !(pointer.test_preview && report.test_preview)" in JS
 
 
-def test_publication_stays_out_of_the_weekly_job():  # [32]
+def test_weekly_publication_is_switched_and_isolated():  # [32]
     wf = (ROOT / ".github" / "workflows" / "weekly.yml").read_text()
-    assert "movers.publish" not in wf and "weekly-movers" not in wf
-    step = wf[wf.index("- name: Weekly Movers draft"):]
+    draft = wf[wf.index("- name: Weekly Movers draft"):]
+    draft = draft[:draft.index("\n      - name:", 1)]
+    assert "continue-on-error: true" in draft and "weekly-movers" not in draft and "publish-if-clean" not in draft
+    step = wf[wf.index("- name: Weekly Movers publish (clean weeks only)"):]
     step = step[:step.index("\n      - name:", 1)]
-    assert "continue-on-error: true" in step
-    run = (ROOT / "pipeline" / "movers" / "run.py").read_text()
-    assert "publish" not in run.replace("published", "")
+    assert "vars.MOVERS_AUTO_PUBLISH == 'on'" in step and "steps.movers.outcome == 'success'" in step
+    assert "continue-on-error: true" in step and "publish-if-clean" in step
+    assert "git add site/data/weekly-movers" in step and "git add site/data\n" not in step
+    assert "mapbuild" not in step and "r2 object" not in step and "pipeline.run" not in step
+    order = [wf.index(f"- name: {n}") for n in ("Publish the site", "Members' map file", "Public map preview",
+                                                 "Weekly Movers draft", "Weekly Movers publish (clean weeks only)",
+                                                 "Summary")]
+    assert order == sorted(order)
 
 
 def test_review_screen_publish_requires_key(server):
@@ -445,3 +453,75 @@ def test_excluding_a_routine_record_also_hides_its_area(env):
     for rows in list(art["city_movers"].values()) + list(art["county_movers"].values()):
         for a in rows:
             assert cap["id"] not in a["finding_ids"]
+
+
+# ---------------------------------------------------------------------------------------------- automatic (clean weeks)
+from pipeline.movers.run import notice_line, publish_if_clean  # noqa: E402
+
+
+def test_clean_week_publishes_itself_with_held_records_left_out(env):
+    store, public = env
+    held = [f for f in store.load(RID)["findings"] if f["held"]]
+    assert held                                             # the fixture has held records
+    run = publish_if_clean(store, public, now=NOW)
+    assert run["outcome"] == "published" and published(public)["report_id"] == RID
+    assert notice_line(store, "success").startswith("Weekly Movers: published automatically")
+    r = store.load(RID)
+    assert r["state"] == C.APPROVED and r["approved_by"] == C.AUTO_ACTOR
+    assert all(r["decisions"][f["id"]] == "exclude" for f in held)
+    entry = [e for e in store.log() if e["action"] == "approved"][-1]
+    assert entry["standing_approval"] == C.STANDING_APPROVAL and entry["acknowledged_reviewed"] is False
+    blob = "".join(files(public).values()) + "".join(files(store.root / "community").values())
+    for f in held:
+        assert f"#{f['facility_number']}" not in blob and f["facility_name"] not in blob
+
+
+def test_a_held_week_never_publishes_itself(paths):
+    save(paths, D1, week(10))
+    save(paths, D2, week(10), HEADER + ["New Column"])         # schema change: report-level hold
+    store = Store(paths.root / "movers")
+    make_draft(store, paths, now=NOW)
+    run = publish_if_clean(store, paths.root / "public", now=NOW)
+    assert run["outcome"] == "skipped" and not (paths.root / "public").exists()
+    assert store.load(RID)["state"] == C.HELD
+    assert notice_line(store, "success") == "Weekly Movers: held for review"
+
+
+def test_automatic_approval_is_refused_outside_its_rules(env):
+    store, public = env
+    with pytest.raises(ReviewError):
+        store.approve(RID, C.AUTO_ACTOR, False, standing_approval="something else")
+    r = store.load(RID)
+    held = next(f for f in r["findings"] if f["held"])
+    store.set_decision(RID, held["id"], "include", "Reviewer")
+    with pytest.raises(ReviewError, match="never includes a held record"):
+        store.approve(RID, C.AUTO_ACTOR, False, standing_approval=C.STANDING_APPROVAL)
+    with pytest.raises(ReviewError):
+        store.approve(RID, C.AUTO_ACTOR, False)                 # no acknowledgment, no standing approval
+
+
+def test_retries_samples_and_failures_leave_the_live_report_alone(env, paths):
+    store, public = env
+    assert publish_if_clean(store, public, now=NOW)["outcome"] == "published"
+    before = files(public)
+    make_draft(store, paths, now=NOW)
+    assert publish_if_clean(store, public, now=NOW)["outcome"] == "skipped"     # a retry: already exists
+    assert files(public) == before
+    (store.root / P.SAMPLE_MARKER).write_text("sample")
+    (store.root / "last-run.json").write_text(json.dumps({"outcome": "draft", "report_id": RID}))
+    assert publish_if_clean(store, public, now=NOW)["outcome"] == "skipped"
+
+
+def test_a_failed_automatic_publication_keeps_last_weeks_report(env, paths, monkeypatch):
+    store, public = env
+    assert publish_if_clean(store, public, now=NOW)["outcome"] == "published"
+    before = files(public)
+    save(paths, D3, week(34, {30: {"License First Date": "11/12/2026"}, 31: {"License First Date": "11/13/2026"},
+                              32: {"Facility Status": "CLOSED"}, 33: {"Facility Status": "CLOSED"},
+                              5: {"Facility Status": "CLOSED"}}))
+    qa(paths, D1, D2, D3)
+    make_draft(store, paths, now=NOW)
+    monkeypatch.setattr(P, "_write_once", lambda *a: (_ for _ in ()).throw(OSError("disk full")))
+    run = publish_if_clean(store, public, now=NOW)
+    assert run["outcome"] == "publish_failed" and files(public) == before
+    assert "automatic publishing failed" in notice_line(store, "success")
