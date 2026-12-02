@@ -53,6 +53,11 @@ export const fmt = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : "
 export const signed = (n) => (typeof n !== "number" ? "–" : n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : "No change");
 export function niceDate(iso) {
   if (!iso) return "";
+  // A full timestamp (e.g. the approval time) is shown as its California date; a plain date as written.
+  if (String(iso).length > 10) {
+    const t = new Date(iso);
+    if (!isNaN(t)) return t.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" });
+  }
   const [y, m, d] = String(iso).slice(0, 10).split("-").map(Number);
   if (!y || !m || !d) return "";
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
