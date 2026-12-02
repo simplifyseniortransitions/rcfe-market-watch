@@ -3,15 +3,27 @@
   "label": "California RCFE Weekly Movers",
   "reports": [
     {
-      "report_id": "wm-2026-11-29-r1",
+      "report_id": "wm-2026-11-29-r2",
       "status": "approved",
+      "version": 2,
+      "current_source_date": "2026-11-29",
+      "comparison_period": "2026-11-22 to 2026-11-29",
+      "methodology_version": "1.1",
+      "supersedes": "wm-2026-11-29-r1",
+      "superseded_by": null,
+      "label": "Corrected version",
+      "report_url": "reports/wm-2026-11-29-r2.json"
+    },
+    {
+      "report_id": "wm-2026-11-29-r1",
+      "status": "superseded",
       "version": 1,
       "current_source_date": "2026-11-29",
       "comparison_period": "2026-11-22 to 2026-11-29",
       "methodology_version": "1.0",
       "supersedes": null,
-      "superseded_by": null,
-      "label": null,
+      "superseded_by": "wm-2026-11-29-r2",
+      "label": "Superseded by a corrected version",
       "report_url": "reports/wm-2026-11-29-r1.json"
     },
     {
@@ -27,5 +39,5 @@
       "report_url": "reports/wm-2026-11-22-r1.json"
     }
   ],
-  "methodology_note": null
+  "methodology_note": "Reports here were made with different methodology versions (1.0, 1.1). Compare them with care."
 }
