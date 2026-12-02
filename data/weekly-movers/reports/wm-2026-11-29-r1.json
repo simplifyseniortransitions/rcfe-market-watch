@@ -1,0 +1,199 @@
+{
+  "schema": "weekly-movers-public/1",
+  "label": "California RCFE Weekly Movers",
+  "status": "approved",
+  "report_id": "wm-2026-11-29-r1",
+  "version": 1,
+  "reporting_period": {
+    "previous_source_date": "2026-11-22",
+    "current_source_date": "2026-11-29",
+    "days": 7
+  },
+  "current_source_date": "2026-11-29",
+  "previous_source_date": "2026-11-22",
+  "processing_date": "2026-12-01T12:02:15+00:00",
+  "approval_date": "2026-12-02T01:24:29+00:00",
+  "methodology_version": "1.0",
+  "methodology": {
+    "id": "weekly-movers-methodology-1.0",
+    "summary": [
+      "Compares the two most recent weekly CDSS Residential Care Facilities for the Elderly files, about 7 days apart.",
+      "Active records are those with Facility Status Licensed or On Probation.",
+      "Recorded licensed capacity is the sum of Facility Capacity for active records: the license limit, not occupancy.",
+      "Cities are CDSS mailing cities with known spelling errors corrected; counties are CDSS county labels.",
+      "Percentages are shown only when the previous value is 10 or more.",
+      "Every report is reviewed and approved by RCFE Deal Room before it appears here. Records that need verification are left out until checked."
+    ]
+  },
+  "supersedes": null,
+  "statewide": {
+    "previous_active": 8657,
+    "current_active": 8656,
+    "net_active_change": -1,
+    "newly_observed": 4,
+    "no_longer_active": 5,
+    "previous_capacity": 213625,
+    "current_capacity": 213614,
+    "net_capacity_change": -11,
+    "counties_affected": 5,
+    "cities_affected": 9
+  },
+  "movers": {
+    "city_count_increases": [
+      {
+        "area": "ALTADENA",
+        "county": "LOS ANGELES",
+        "previous_count": 7,
+        "current_count": 8,
+        "count_change": 1,
+        "count_pct": null,
+        "previous_capacity": 360,
+        "current_capacity": 366,
+        "capacity_change": 6,
+        "capacity_pct": 1.7
+      },
+      {
+        "area": "FRESNO",
+        "county": "FRESNO",
+        "previous_count": 199,
+        "current_count": 200,
+        "count_change": 1,
+        "count_pct": 0.5,
+        "previous_capacity": 4250,
+        "current_capacity": 4256,
+        "capacity_change": 6,
+        "capacity_pct": 0.1
+      },
+      {
+        "area": "GRANADA HILLS",
+        "county": "LOS ANGELES",
+        "previous_count": 79,
+        "current_count": 80,
+        "count_change": 1,
+        "count_pct": 1.3,
+        "previous_capacity": 561,
+        "current_capacity": 567,
+        "capacity_change": 6,
+        "capacity_pct": 1.1
+      }
+    ],
+    "city_count_decreases": [
+      {
+        "area": "INYOKERN",
+        "county": "KERN",
+        "previous_count": 1,
+        "current_count": 0,
+        "count_change": -1,
+        "count_pct": null,
+        "previous_capacity": 6,
+        "current_capacity": 0,
+        "capacity_change": -6,
+        "capacity_pct": null
+      },
+      {
+        "area": "LOS ANGELES",
+        "county": "LOS ANGELES",
+        "previous_count": 161,
+        "current_count": 160,
+        "count_change": -1,
+        "count_pct": -0.6,
+        "previous_capacity": 5864,
+        "current_capacity": 5861,
+        "capacity_change": -3,
+        "capacity_pct": -0.1
+      },
+      {
+        "area": "SACRAMENTO",
+        "county": "SACRAMENTO",
+        "previous_count": 226,
+        "current_count": 225,
+        "count_change": -1,
+        "count_pct": -0.4,
+        "previous_capacity": 3848,
+        "current_capacity": 3754,
+        "capacity_change": -94,
+        "capacity_pct": -2.4
+      }
+    ],
+    "county_capacity_increases": [
+      {
+        "area": "SAN DIEGO",
+        "county": "SAN DIEGO",
+        "previous_count": 613,
+        "current_count": 613,
+        "count_change": 0,
+        "count_pct": 0.0,
+        "previous_capacity": 22302,
+        "current_capacity": 22382,
+        "capacity_change": 80,
+        "capacity_pct": 0.4
+      },
+      {
+        "area": "FRESNO",
+        "county": "FRESNO",
+        "previous_count": 297,
+        "current_count": 298,
+        "count_change": 1,
+        "count_pct": 0.3,
+        "previous_capacity": 5711,
+        "current_capacity": 5717,
+        "capacity_change": 6,
+        "capacity_pct": 0.1
+      },
+      {
+        "area": "SOLANO",
+        "county": "SOLANO",
+        "previous_count": 167,
+        "current_count": 168,
+        "count_change": 1,
+        "count_pct": 0.6,
+        "previous_capacity": 3280,
+        "current_capacity": 3286,
+        "capacity_change": 6,
+        "capacity_pct": 0.2
+      }
+    ],
+    "county_capacity_decreases": [
+      {
+        "area": "SACRAMENTO",
+        "county": "SACRAMENTO",
+        "previous_count": 700,
+        "current_count": 699,
+        "count_change": -1,
+        "count_pct": -0.1,
+        "previous_capacity": 11138,
+        "current_capacity": 11044,
+        "capacity_change": -94,
+        "capacity_pct": -0.8
+      },
+      {
+        "area": "KERN",
+        "county": "KERN",
+        "previous_count": 150,
+        "current_count": 149,
+        "count_change": -1,
+        "count_pct": -0.7,
+        "previous_capacity": 2948,
+        "current_capacity": 2942,
+        "capacity_change": -6,
+        "capacity_pct": -0.2
+      },
+      {
+        "area": "SUTTER",
+        "county": "SUTTER",
+        "previous_count": 8,
+        "current_count": 7,
+        "count_change": -1,
+        "count_pct": null,
+        "previous_capacity": 432,
+        "current_capacity": 426,
+        "capacity_change": -6,
+        "capacity_pct": -1.4
+      }
+    ]
+  },
+  "city_note": "City = the CDSS mailing city with known spelling errors corrected; not the Census place used by the Top California RCFE Markets rankings.",
+  "disclaimer": "These are changes observed in the latest California CDSS dataset. A newly observed record does not necessarily mean a facility opened this week, and a record no longer appearing as active does not by itself confirm that the facility closed.",
+  "full_disclaimer": "California RCFE Weekly Movers reports changes observed between two weekly California Department of Social Services (CDSS) Community Care Licensing files. A newly observed record does not necessarily mean a facility opened, and a record no longer appearing as active does not by itself confirm that a facility closed. Recorded licensed capacity is the license limit, not occupancy. Facility counts and changes do not show market saturation, demand, occupancy, profitability or investment quality. Record errors can only be corrected by CDSS. General education only; not legal, financial or investment advice.",
+  "source_name": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)"
+}
