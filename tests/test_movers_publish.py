@@ -413,3 +413,35 @@ def test_review_screen_publish_requires_key(server):
     status, body = call(f"{base}/api/report/{RID}/approve", {"acknowledged": True}, key=app.token)
     out = json.loads(body)
     assert status == 200 and out["published"] is True and published(public)["report_id"] == RID
+
+
+# ---------------------------------------------------------------------------------------------- methodology 1.1
+def test_areas_moved_by_held_records_are_left_out(paths):
+    """Dale, 2026-12-01: a city or county whose change includes a held record isn't shown as a mover."""
+    from pipeline.movers.report import build, public_artifact, area_shown
+    save(paths, D1, week(12, {9: {"Facility Capacity": "20", "Facility City": "VISTA", "County Name": "SAN DIEGO"}}))
+    save(paths, D2, week(12, {9: {"Facility Capacity": "100", "Facility City": "VISTA", "County Name": "SAN DIEGO"},
+                              4: {"Facility Capacity": "8"}}))
+    qa(paths, D1, D2)
+    r = build(paths.snapshots, json.loads(paths.qa_report.read_text()), now=NOW)
+    vista = next(a for a in r["counties"] if a["area"] == "SAN DIEGO")
+    assert vista["held"] and "depends_on_held_finding" in vista["flags"] and not area_shown(vista, r)
+    art = public_artifact(r)
+    shown = [x["area"] for rows in art["county_movers"].values() for x in rows]
+    assert "SAN DIEGO" not in shown and "SACRAMENTO" in shown          # the routine +2 still shows
+    assert art["statewide"]["net_capacity_change"] == 82                 # totals stay as CDSS reports them
+    # A reviewer can deliberately include the area again.
+    r["decisions"][vista["id"]] = "include"
+    assert area_shown(vista, r)
+
+
+def test_excluding_a_routine_record_also_hides_its_area(env):
+    store, public = env
+    r = store.load(RID)
+    cap = next(f for f in r["findings"] if f["change_type"] == "capacity_increase" and not f["held"])
+    store.set_decision(RID, cap["id"], "exclude", "Reviewer")
+    from pipeline.movers.report import public_artifact
+    art = public_artifact(store.load(RID))
+    for rows in list(art["city_movers"].values()) + list(art["county_movers"].values()):
+        for a in rows:
+            assert cap["id"] not in a["finding_ids"]

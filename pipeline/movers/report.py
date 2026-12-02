@@ -73,6 +73,13 @@ def build(snapshot_dir: Path, qa_report=None, as_of=None, now=None, version=1, s
         city_rows, county_rows = cmp.areas(prev, cur, findings, "city"), cmp.areas(prev, cur, findings, "county")
         sw = cmp.statewide(prev, cur, findings, city_rows, county_rows)
         report["checks"] = cmp.checks(prev, cur, sw, findings, city_rows, county_rows, history, problems)
+        # Methodology 1.1: an area whose change includes a held record is held too, so the movers lists never
+        # show movement that comes from a record waiting for verification (Dale, 2026-12-01).
+        held_ids = {f["id"] for f in findings if f["held"]}
+        for row in city_rows + county_rows:
+            if held_ids & set(row["finding_ids"]):
+                row["flags"] = sorted(set(row["flags"]) | {"depends_on_held_finding"})
+                row["held"] = True
         sw["areas_held_for_review"] = sum(1 for r in city_rows + county_rows if r["held"])
         report.update(statewide=sw, findings=findings, cities=city_rows, counties=county_rows,
                       movers={"city": cmp.movers(city_rows), "county": cmp.movers(county_rows)})
@@ -95,6 +102,19 @@ def included(item, decisions):
     if choice == "include":
         return True
     return not item.get("held")
+
+
+def area_shown(row, report):
+    """An area row is shown when it is included (see above) and no finding behind it is held or excluded,
+    unless the reviewer included the area itself."""
+    decisions = report.get("decisions") or {}
+    choice = decisions.get(row["id"])
+    if choice in ("include", "exclude"):
+        return choice == "include"
+    if row.get("held"):
+        return False
+    by_id = {f["id"]: f for f in report["findings"]}
+    return all(included(by_id[i], decisions) for i in row["finding_ids"] if i in by_id)
 
 
 def counts(report):
@@ -124,7 +144,7 @@ def public_artifact(report, approved_at=None, approved_by_role="RCFE Deal Room e
     shown_ids = {f["id"] for f in findings}
     areas = {}
     for row in report["cities"] + report["counties"]:
-        if included(row, decisions):
+        if area_shown(row, report):
             r = {k: row[k] for k in PUBLIC_AREA_KEYS}
             r["finding_ids"] = [i for i in row["finding_ids"] if i in shown_ids]
             r["flags"] = [C.FLAGS[f] for f in row["flags"]]
@@ -159,7 +179,7 @@ def public_artifact(report, approved_at=None, approved_by_role="RCFE Deal Room e
         "counts": {"included_findings": c["included_findings"],
                    "held_or_excluded_findings": c["excluded_or_held_findings"],
                    "areas_held_or_excluded": sum(1 for r in report["cities"] + report["counties"]
-                                                 if not included(r, decisions))},
+                                                 if not area_shown(r, report))},
         "terminology": C.CHANGE_LABELS, "city_note": C.CITY_NOTE, "limitations": C.LIMITATIONS,
         "disclaimer": C.DISCLAIMER, "spoken_disclaimer": C.SPOKEN_DISCLAIMER,
         "links": {"market_watch": C.MARKET_WATCH_URL, "community": C.COMMUNITY_URL},

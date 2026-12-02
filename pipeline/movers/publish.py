@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.movers import config as C
-from pipeline.movers.report import included
+from pipeline.movers.report import area_shown, included
 
 PUBLIC_SCHEMA = "weekly-movers-public/1"
 COMMUNITY_SCHEMA = "weekly-movers-community/1"
@@ -40,8 +40,8 @@ METHODOLOGY = {
         "Recorded licensed capacity is the sum of Facility Capacity for active records: the license limit, not occupancy.",
         "Cities are CDSS mailing cities with known spelling errors corrected; counties are CDSS county labels.",
         "Percentages are shown only when the previous value is 10 or more.",
-        "Every report is reviewed and approved by RCFE Deal Room before it appears here. Records that need "
-        "verification are left out until checked.",
+        "Records that need verification are left out until checked, and so is any city or county whose change "
+        "includes one of them. Statewide totals are shown exactly as CDSS reports them.",
     ],
 }
 # Text that must never appear in a published file.
@@ -136,7 +136,7 @@ def validate(store, rid):
     areas = [r for k in ("city_movers", "county_movers") for rows in art.get(k, {}).values() for r in rows]
     by_id = {r["id"]: r for r in report["cities"] + report["counties"]}
     for a in areas:
-        if a["id"] in by_id and not included(by_id[a["id"]], report["decisions"]):
+        if a["id"] in by_id and not area_shown(by_id[a["id"]], report):
             problems.append(f"held or excluded area present: {a['id']}")
         if a["count_change"] != a["current_count"] - a["previous_count"] or \
                 a["capacity_change"] != a["current_capacity"] - a["previous_capacity"]:

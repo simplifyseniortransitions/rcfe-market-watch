@@ -101,6 +101,12 @@ async function loadReport() {
 
 function isShown(item) {
   const c = view.report.decisions[item.id];
+  if (item.kind && item.finding_ids) {   // an area row: hidden if any record behind it is held or excluded
+    if (c === "exclude") return false;
+    if (c === "include") return true;
+    if (item.held) return false;
+    return view.report.findings.filter(f => item.finding_ids.includes(f.id)).every(f => isShown(f));
+  }
   if (item.public === false) return false;
   if (c === "exclude") return false;
   if (c === "include") return true;

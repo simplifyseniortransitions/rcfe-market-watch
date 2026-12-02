@@ -8,7 +8,7 @@ threshold becomes "BASELINE_MULTIPLIER times the median of recent weeks", never 
 from pathlib import Path
 
 LABEL = "California RCFE Weekly Movers"
-METHODOLOGY_VERSION = "1.0"
+METHODOLOGY_VERSION = "1.1"  # 1.1 (2026-12-01): an area moved by a held record is left out of the movers lists
 SCHEMA = "weekly-movers/1"
 SOURCE_NAME = ("California Department of Social Services, Community Care Licensing Division: "
                "Residential Care Facilities for the Elderly licensing file (CC BY)")
@@ -77,6 +77,7 @@ FLAGS = {
     "county_changed_same_address": "County changed while the street address stayed the same",
     "missing_required_field": "City, county or capacity is blank",
     "large_area_change": "Unusually large change for this area compared with recent weeks",
+    "depends_on_held_finding": "This area's change includes a record held for verification",
 }
 
 # Safe wording, used everywhere. The report never says opened, closed, sold, acquired or saturated.

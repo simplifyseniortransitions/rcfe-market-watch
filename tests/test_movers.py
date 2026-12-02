@@ -285,7 +285,7 @@ def test_large_area_change_holds_only_that_row(paths):  # [18]
     save(paths, D2, week(60))
     r = draft(paths)
     sac = next(c for c in r["cities"] if c["area"] == "SACRAMENTO")
-    assert sac["held"] and sac["flags"] == ["large_area_change"]
+    assert sac["held"] and "large_area_change" in sac["flags"]
     assert not included(sac, {}) and included(sac, {sac["id"]: "include"})
 
 
@@ -563,7 +563,7 @@ def test_retry_never_replaces_a_report(store, two_weeks):  # [34]
 
 def test_methodology_version_is_recorded(two_weeks):  # [35]
     r = draft(two_weeks)
-    assert r["methodology_version"] == C.METHODOLOGY_VERSION and public_artifact(r)["methodology_version"] == "1.0"
+    assert r["methodology_version"] == C.METHODOLOGY_VERSION and public_artifact(r)["methodology_version"] == C.METHODOLOGY_VERSION
 
 
 def test_identical_inputs_give_identical_output(two_weeks, tmp_path):  # [36]

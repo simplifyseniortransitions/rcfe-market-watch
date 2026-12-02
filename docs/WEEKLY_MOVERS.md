@@ -14,7 +14,7 @@ The data audit behind these choices is in `WEEKLY_MOVERS_AUDIT.md`.
 - Processing dates come from `site/data/qa-report.json`. Retrieval happens in the same job minutes earlier and
   is not recorded separately.
 
-## Comparison method (methodology 1.0)
+## Comparison method (methodology 1.1)
 - **Active record:** Facility Status LICENSED or ON PROBATION.
 - **Period:** the newest saved file against the immediately preceding one. If they are not 6–8 days apart, if
   there is no earlier file, or a file looks incomplete, the report is **Held** with the reason. It never skips
@@ -33,6 +33,9 @@ The data audit behind these choices is in `WEEKLY_MOVERS_AUDIT.md`.
   as on the Market Watch county table.
 - Totals are what the CDSS file shows. Holding or excluding a finding removes it from the published list
   of facility changes; it does not change the totals.
+- **Since 1.1 (Dale, 2026-12-01):** a city or county whose change includes a held or excluded finding is left
+  out of the movers lists too (the next area moves up), so the public lists never show movement that comes from
+  a record waiting for verification. The reviewer can still include an area deliberately.
 
 ## Record-matching rules
 1. **High-confidence match:** same Facility Number (always 9 digits and unique in every file so far).
