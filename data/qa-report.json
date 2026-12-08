@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-06",
   "source": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)",
-  "generated_at": "2026-12-01T12:02:15+00:00",
-  "snapshot_id": "2026-11-29",
+  "generated_at": "2026-12-08T04:31:31+00:00",
+  "snapshot_id": "2026-12-06",
   "status": "pass",
-  "last_good_snapshot_id": "2026-11-29",
+  "last_good_snapshot_id": "2026-12-06",
   "latest_run": {
-    "generated_at": "2026-12-01T12:02:15+00:00",
-    "input_file": "ResidentialElderCareFacility11292026.csv",
-    "input_sha256": "f8e92f8eec478fa75af72072d82c294851c48084c1684c81a3b5e394b6eee71d",
-    "as_of": "2026-11-29",
-    "snapshot_id": "2026-11-29",
+    "generated_at": "2026-12-08T04:31:31+00:00",
+    "input_file": "ResidentialElderCareFacility12062026.csv",
+    "input_sha256": "184e65427c047f1be9a01e4f8fde96f03382fe43c0a92561d8671483a2123f38",
+    "as_of": "2026-12-06",
+    "snapshot_id": "2026-12-06",
     "status": "pass",
     "errors": [],
     "warnings": [
-      "14 row(s) have a blank Facility Type (pending applications; counted with regular RCFEs)",
-      "16 row(s) have a blank or non-numeric Facility Capacity (counted as 0 beds)",
-      "5790 row(s) have extra trailing fields beyond the header (complaint detail spill-over; not used)",
+      "16 row(s) have a blank Facility Type (pending applications; counted with regular RCFEs)",
+      "14 row(s) have a blank or non-numeric Facility Capacity (counted as 0 beds)",
+      "5807 row(s) have extra trailing fields beyond the header (complaint detail spill-over; not used)",
       "8 non-date token(s) in the POC Dates list (ignored)",
       "1 non-date token(s) in the All Visit Dates list (ignored)",
       "1 non-date token(s) in the Inspection Visit Dates list (ignored)",
@@ -31,36 +31,36 @@
       {
         "name": "unique_facility_number",
         "passed": true,
-        "detail": "13362 unique Facility Numbers, none blank"
+        "detail": "13364 unique Facility Numbers, none blank"
       },
       {
         "name": "date_format",
         "passed": true,
-        "detail": "27446 non-blank dates in License First Date, Closed Date, Last Visit Date are valid M/D/YYYY"
+        "detail": "27434 non-blank dates in License First Date, Closed Date, Last Visit Date are valid M/D/YYYY"
       },
       {
         "name": "row_count",
         "passed": true,
-        "detail": "13362 rows vs 13354 in prior snapshot (+0.06%)"
+        "detail": "13364 rows vs 13362 in prior snapshot (+0.01%)"
       }
     ],
-    "prior_snapshot_id": "2026-11-22",
-    "prior_row_count": 13354,
-    "row_count": 13362,
+    "prior_snapshot_id": "2026-11-29",
+    "prior_row_count": 13362,
+    "row_count": 13364,
     "counts": {
       "by_facility_type": {
         "RCFE-CONTINUING CARE RETIREMENT COMMUNITY": 136,
         "RESIDENTIAL CARE ELDERLY": 13212,
-        "(blank)": 14
+        "(blank)": 16
       },
       "by_facility_status": {
-        "LICENSED": 8632,
+        "LICENSED": 8642,
         "PENDING": 934,
-        "CLOSED": 3772,
+        "CLOSED": 3764,
         "ON PROBATION": 24
       }
     },
-    "snapshot_file": "snapshots/2026-11-29.csv",
+    "snapshot_file": "snapshots/2026-12-06.csv",
     "snapshot_created": true,
     "published": [
       "facilities.json",
@@ -1625,6 +1625,73 @@
         }
       },
       "snapshot_file": "snapshots/2026-11-29.csv",
+      "snapshot_created": true,
+      "published": [
+        "facilities.json",
+        "feed.json",
+        "history.json",
+        "market.json",
+        "owners.json",
+        "pulse.json",
+        "signals.json"
+      ]
+    },
+    {
+      "generated_at": "2026-12-08T04:31:31+00:00",
+      "input_file": "ResidentialElderCareFacility12062026.csv",
+      "input_sha256": "184e65427c047f1be9a01e4f8fde96f03382fe43c0a92561d8671483a2123f38",
+      "as_of": "2026-12-06",
+      "snapshot_id": "2026-12-06",
+      "status": "pass",
+      "errors": [],
+      "warnings": [
+        "16 row(s) have a blank Facility Type (pending applications; counted with regular RCFEs)",
+        "14 row(s) have a blank or non-numeric Facility Capacity (counted as 0 beds)",
+        "5807 row(s) have extra trailing fields beyond the header (complaint detail spill-over; not used)",
+        "8 non-date token(s) in the POC Dates list (ignored)",
+        "1 non-date token(s) in the All Visit Dates list (ignored)",
+        "1 non-date token(s) in the Inspection Visit Dates list (ignored)",
+        "1 non-date token(s) in the Other Visit Dates list (ignored)"
+      ],
+      "checks": [
+        {
+          "name": "required_columns",
+          "passed": true,
+          "detail": "all 15 required columns present"
+        },
+        {
+          "name": "unique_facility_number",
+          "passed": true,
+          "detail": "13364 unique Facility Numbers, none blank"
+        },
+        {
+          "name": "date_format",
+          "passed": true,
+          "detail": "27434 non-blank dates in License First Date, Closed Date, Last Visit Date are valid M/D/YYYY"
+        },
+        {
+          "name": "row_count",
+          "passed": true,
+          "detail": "13364 rows vs 13362 in prior snapshot (+0.01%)"
+        }
+      ],
+      "prior_snapshot_id": "2026-11-29",
+      "prior_row_count": 13362,
+      "row_count": 13364,
+      "counts": {
+        "by_facility_type": {
+          "RCFE-CONTINUING CARE RETIREMENT COMMUNITY": 136,
+          "RESIDENTIAL CARE ELDERLY": 13212,
+          "(blank)": 16
+        },
+        "by_facility_status": {
+          "LICENSED": 8642,
+          "PENDING": 934,
+          "CLOSED": 3764,
+          "ON PROBATION": 24
+        }
+      },
+      "snapshot_file": "snapshots/2026-12-06.csv",
       "snapshot_created": true,
       "published": [
         "facilities.json",
