@@ -1,22 +1,22 @@
 {
  "title": "California RCFE Market Map",
- "as_of": "2026-11-29",
- "processed_at": "2026-12-02T01:20:40+00:00",
+ "as_of": "2026-12-06",
+ "processed_at": "2026-12-08T04:32:09+00:00",
  "refresh": "Refreshed weekly when CDSS posts its updated facility file.",
  "source": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)",
  "verify": "Verify a facility's current license directly with the California Department of Social Services.",
  "scope": "Active licenses (Licensed and On probation), all RCFE types including CCRCs",
  "county_rule": "County is where the home is located. The Market tab uses the county label in the CDSS file, so a few county counts differ slightly.",
  "statewide": {
-  "facilities": 8656,
-  "licensed_capacity": 213614,
+  "facilities": 8666,
+  "licensed_capacity": 213972,
   "counties_with_facilities": 49
  },
  "counties": [
   {
    "county": "ALAMEDA",
-   "facilities": 243,
-   "licensed_capacity": 9212,
+   "facilities": 244,
+   "licensed_capacity": 9218,
    "capacity_not_listed": 0
   },
   {
@@ -51,8 +51,8 @@
   },
   {
    "county": "CONTRA COSTA",
-   "facilities": 465,
-   "licensed_capacity": 7874,
+   "facilities": 469,
+   "licensed_capacity": 8052,
    "capacity_not_listed": 0
   },
   {
@@ -63,8 +63,8 @@
   },
   {
    "county": "EL DORADO",
-   "facilities": 35,
-   "licensed_capacity": 870,
+   "facilities": 36,
+   "licensed_capacity": 876,
    "capacity_not_listed": 0
   },
   {
@@ -81,8 +81,8 @@
   },
   {
    "county": "HUMBOLDT",
-   "facilities": 16,
-   "licensed_capacity": 622,
+   "facilities": 15,
+   "licensed_capacity": 530,
    "capacity_not_listed": 0
   },
   {
@@ -123,8 +123,8 @@
   },
   {
    "county": "LOS ANGELES",
-   "facilities": 1917,
-   "licensed_capacity": 45337,
+   "facilities": 1923,
+   "licensed_capacity": 45628,
    "capacity_not_listed": 0
   },
   {
@@ -189,14 +189,14 @@
   },
   {
    "county": "ORANGE",
-   "facilities": 1135,
-   "licensed_capacity": 25219,
+   "facilities": 1138,
+   "licensed_capacity": 25237,
    "capacity_not_listed": 0
   },
   {
    "county": "PLACER",
-   "facilities": 247,
-   "licensed_capacity": 4328,
+   "facilities": 248,
+   "licensed_capacity": 4334,
    "capacity_not_listed": 0
   },
   {
@@ -207,14 +207,14 @@
   },
   {
    "county": "RIVERSIDE",
-   "facilities": 595,
-   "licensed_capacity": 11072,
+   "facilities": 593,
+   "licensed_capacity": 11059,
    "capacity_not_listed": 0
   },
   {
    "county": "SACRAMENTO",
-   "facilities": 692,
-   "licensed_capacity": 10993,
+   "facilities": 688,
+   "licensed_capacity": 10969,
    "capacity_not_listed": 0
   },
   {
@@ -225,14 +225,14 @@
   },
   {
    "county": "SAN BERNARDINO",
-   "facilities": 299,
-   "licensed_capacity": 7058,
+   "facilities": 300,
+   "licensed_capacity": 7066,
    "capacity_not_listed": 0
   },
   {
    "county": "SAN DIEGO",
    "facilities": 614,
-   "licensed_capacity": 22388,
+   "licensed_capacity": 22390,
    "capacity_not_listed": 0
   },
   {
@@ -268,7 +268,7 @@
   {
    "county": "SANTA CLARA",
    "facilities": 260,
-   "licensed_capacity": 10819,
+   "licensed_capacity": 10845,
    "capacity_not_listed": 0
   },
   {
@@ -279,8 +279,8 @@
   },
   {
    "county": "SHASTA",
-   "facilities": 45,
-   "licensed_capacity": 1291,
+   "facilities": 44,
+   "licensed_capacity": 1191,
    "capacity_not_listed": 0
   },
   {
@@ -297,14 +297,14 @@
   },
   {
    "county": "SOLANO",
-   "facilities": 169,
-   "licensed_capacity": 3292,
+   "facilities": 170,
+   "licensed_capacity": 3297,
    "capacity_not_listed": 0
   },
   {
    "county": "SONOMA",
    "facilities": 157,
-   "licensed_capacity": 4477,
+   "licensed_capacity": 4518,
    "capacity_not_listed": 0
   },
   {
@@ -386,8 +386,8 @@
      "tied": false,
      "city": "Los Angeles",
      "county": "LOS ANGELES",
-     "facilities": 930,
-     "licensed_capacity": 17858
+     "facilities": 936,
+     "licensed_capacity": 18149
     },
     {
      "rank": 2,
@@ -395,7 +395,7 @@
      "city": "San Diego",
      "county": "SAN DIEGO",
      "facilities": 195,
-     "licensed_capacity": 7460
+     "licensed_capacity": 7462
     },
     {
      "rank": 3,
@@ -410,8 +410,8 @@
      "tied": false,
      "city": "Mission Viejo",
      "county": "ORANGE",
-     "facilities": 160,
-     "licensed_capacity": 1723
+     "facilities": 161,
+     "licensed_capacity": 1729
     },
     {
      "rank": 5,
@@ -428,8 +428,8 @@
      "tied": false,
      "city": "Los Angeles",
      "county": "LOS ANGELES",
-     "facilities": 930,
-     "licensed_capacity": 17858
+     "facilities": 936,
+     "licensed_capacity": 18149
     },
     {
      "rank": 2,
@@ -437,7 +437,7 @@
      "city": "San Diego",
      "county": "SAN DIEGO",
      "facilities": 195,
-     "licensed_capacity": 7460
+     "licensed_capacity": 7462
     },
     {
      "rank": 3,
