@@ -1,0 +1,187 @@
+{
+  "schema": "weekly-movers-public/1",
+  "label": "California RCFE Weekly Movers",
+  "status": "approved",
+  "report_id": "wm-2026-12-06-r1",
+  "version": 1,
+  "reporting_period": {
+    "previous_source_date": "2026-11-29",
+    "current_source_date": "2026-12-06",
+    "days": 7
+  },
+  "current_source_date": "2026-12-06",
+  "previous_source_date": "2026-11-29",
+  "processing_date": "2026-12-08T04:31:31+00:00",
+  "approval_date": "2026-12-08T04:32:39+00:00",
+  "methodology_version": "1.1",
+  "methodology": {
+    "id": "weekly-movers-methodology-1.1",
+    "summary": [
+      "Compares the two most recent weekly CDSS Residential Care Facilities for the Elderly files, about 7 days apart.",
+      "Active records are those with Facility Status Licensed or On Probation.",
+      "Recorded licensed capacity is the sum of Facility Capacity for active records: the license limit, not occupancy.",
+      "Cities are CDSS mailing cities with known spelling errors corrected; counties are CDSS county labels.",
+      "Percentages are shown only when the previous value is 10 or more.",
+      "Records that need verification are left out until checked, and so is any city or county whose change includes one of them. Statewide totals are shown exactly as CDSS reports them."
+    ]
+  },
+  "supersedes": null,
+  "statewide": {
+    "previous_active": 8656,
+    "current_active": 8666,
+    "net_active_change": 10,
+    "newly_observed": 23,
+    "no_longer_active": 13,
+    "previous_capacity": 213614,
+    "current_capacity": 213972,
+    "net_capacity_change": 358,
+    "counties_affected": 12,
+    "cities_affected": 29
+  },
+  "movers": {
+    "city_count_increases": [
+      {
+        "area": "DANVILLE",
+        "county": "CONTRA COSTA",
+        "previous_count": 19,
+        "current_count": 21,
+        "count_change": 2,
+        "count_pct": 10.5,
+        "previous_capacity": 499,
+        "current_capacity": 511,
+        "capacity_change": 12,
+        "capacity_pct": 2.4
+      },
+      {
+        "area": "VAN NUYS",
+        "county": "LOS ANGELES",
+        "previous_count": 80,
+        "current_count": 82,
+        "count_change": 2,
+        "count_pct": 2.5,
+        "previous_capacity": 810,
+        "current_capacity": 1080,
+        "capacity_change": 270,
+        "capacity_pct": 33.3
+      },
+      {
+        "area": "CAMERON PARK",
+        "county": "EL DORADO",
+        "previous_count": 7,
+        "current_count": 8,
+        "count_change": 1,
+        "count_pct": null,
+        "previous_capacity": 396,
+        "current_capacity": 402,
+        "capacity_change": 6,
+        "capacity_pct": 1.5
+      }
+    ],
+    "city_count_decreases": [
+      {
+        "area": "CARMICHAEL",
+        "county": "SACRAMENTO",
+        "previous_count": 90,
+        "current_count": 88,
+        "count_change": -2,
+        "count_pct": -2.2,
+        "previous_capacity": 1909,
+        "current_capacity": 1897,
+        "capacity_change": -12,
+        "capacity_pct": -0.6
+      },
+      {
+        "area": "CITRUS HEIGHTS",
+        "county": "SACRAMENTO",
+        "previous_count": 80,
+        "current_count": 79,
+        "count_change": -1,
+        "count_pct": -1.2,
+        "previous_capacity": 824,
+        "current_capacity": 818,
+        "capacity_change": -6,
+        "capacity_pct": -0.7
+      },
+      {
+        "area": "GLENDORA",
+        "county": "LOS ANGELES",
+        "previous_count": 29,
+        "current_count": 28,
+        "count_change": -1,
+        "count_pct": -3.4,
+        "previous_capacity": 344,
+        "current_capacity": 338,
+        "capacity_change": -6,
+        "capacity_pct": -1.7
+      }
+    ],
+    "county_capacity_increases": [
+      {
+        "area": "LOS ANGELES",
+        "county": "LOS ANGELES",
+        "previous_count": 1921,
+        "current_count": 1927,
+        "count_change": 6,
+        "count_pct": 0.3,
+        "previous_capacity": 45643,
+        "current_capacity": 45934,
+        "capacity_change": 291,
+        "capacity_pct": 0.6
+      },
+      {
+        "area": "SANTA CLARA",
+        "county": "SANTA CLARA",
+        "previous_count": 261,
+        "current_count": 261,
+        "count_change": 0,
+        "count_pct": 0.0,
+        "previous_capacity": 10915,
+        "current_capacity": 10941,
+        "capacity_change": 26,
+        "capacity_pct": 0.2
+      },
+      {
+        "area": "SAN BERNARDINO",
+        "county": "SAN BERNARDINO",
+        "previous_count": 302,
+        "current_count": 303,
+        "count_change": 1,
+        "count_pct": 0.3,
+        "previous_capacity": 7074,
+        "current_capacity": 7082,
+        "capacity_change": 8,
+        "capacity_pct": 0.1
+      }
+    ],
+    "county_capacity_decreases": [
+      {
+        "area": "SHASTA",
+        "county": "SHASTA",
+        "previous_count": 45,
+        "current_count": 44,
+        "count_change": -1,
+        "count_pct": -2.2,
+        "previous_capacity": 1291,
+        "current_capacity": 1191,
+        "capacity_change": -100,
+        "capacity_pct": -7.7
+      },
+      {
+        "area": "SACRAMENTO",
+        "county": "SACRAMENTO",
+        "previous_count": 699,
+        "current_count": 695,
+        "count_change": -4,
+        "count_pct": -0.6,
+        "previous_capacity": 11044,
+        "current_capacity": 11020,
+        "capacity_change": -24,
+        "capacity_pct": -0.2
+      }
+    ]
+  },
+  "city_note": "City = the CDSS mailing city with known spelling errors corrected; not the Census place used by the Top California RCFE Markets rankings.",
+  "disclaimer": "These are changes observed in the latest California CDSS dataset. A newly observed record does not necessarily mean a facility opened this week, and a record no longer appearing as active does not by itself confirm that the facility closed.",
+  "full_disclaimer": "California RCFE Weekly Movers reports changes observed between two weekly California Department of Social Services (CDSS) Community Care Licensing files. A newly observed record does not necessarily mean a facility opened, and a record no longer appearing as active does not by itself confirm that a facility closed. Recorded licensed capacity is the license limit, not occupancy. Facility counts and changes do not show market saturation, demand, occupancy, profitability or investment quality. Record errors can only be corrected by CDSS. General education only; not legal, financial or investment advice.",
+  "source_name": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)"
+}
