@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-06",
   "source": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)",
-  "generated_at": "2026-12-01T12:02:15+00:00",
-  "snapshot_id": "2026-11-29",
+  "generated_at": "2026-12-08T04:31:31+00:00",
+  "snapshot_id": "2026-12-06",
   "product": "RCFE Deal Room Market Watch",
   "rule": "Licensee names with 3 or more LICENSED facilities. Names are matched after trimming, collapsing repeated spaces and ignoring upper/lower case; no other merging is done. A licensee name that is also an administrator's name is counted but shown as withheld.",
   "scope": "all",
@@ -1227,8 +1227,8 @@
         "LOS ANGELES"
       ],
       "statuses": {
-        "CLOSED": 2,
-        "LICENSED": 4
+        "LICENSED": 4,
+        "CLOSED": 1
       }
     },
     {
@@ -3088,6 +3088,23 @@
       "licensed_beds": 18,
       "counties": [
         "ORANGE"
+      ],
+      "statuses": {
+        "LICENSED": 3
+      }
+    },
+    {
+      "licensee": "SIERRA SUNSHINE CARE",
+      "licensee_withheld": false,
+      "name_variants": [
+        "SIERRA SUNSHINE CARE"
+      ],
+      "licensed_homes": 3,
+      "licensed_homes_small": 3,
+      "licensed_homes_large": 0,
+      "licensed_beds": 18,
+      "counties": [
+        "SAN DIEGO"
       ],
       "statuses": {
         "LICENSED": 3
