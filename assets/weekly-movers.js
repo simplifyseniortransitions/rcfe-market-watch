@@ -47,6 +47,13 @@ function postHeight() {
   if (origin && height !== lastHeight) { lastHeight = height; window.parent.postMessage({ type: HEIGHT_MESSAGE, height }, origin); }
 }
 new ResizeObserver(postHeight).observe(document.body);
+// Browsers don't draw a frame that is off screen, so the ResizeObserver above may not fire until the visitor
+// scrolls to it. The host page gives the frame a deadline to report its size, so also report it straight away
+// (reading the size works off screen) and a few more times while fonts and data settle.
+export function reportSizeNow() {
+  postHeight();
+  for (const ms of [300, 1000, 3000, 8000]) setTimeout(postHeight, ms);
+}
 
 // ---- formatting only (no arithmetic on report values) ----
 export const fmt = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : "–");
@@ -169,4 +176,4 @@ export async function load(base = "data/weekly-movers/") {
   }
 }
 
-load();
+load().finally(reportSizeNow);
