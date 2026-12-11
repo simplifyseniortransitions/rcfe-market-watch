@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <!-- Embed mode: inside another site's frame (or with ?embed=1), hide this site's own title bar. -->
+  <script>if (window.self !== window.top || /[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("embedded");</script>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Shown only inside RCFE Deal Room's own sites; see assets/guard.js. Runs before anything else loads. -->
+  <script src="assets/guard.js"></script>
+  <title>Compare Cities</title>
+  <meta name="description" content="Compare two California cities: active licensed RCFEs, licensed capacity, pending applications and licensing over the last 12 months.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/compare.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">RCFE Deal Room Market Watch<small>California RCFE licensing, every week</small></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Pulse</a>
+        <a href="market.html">Market</a>
+        <a href="compare.html" aria-current="page">Compare Cities</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="methodology.html">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Compare Cities</p>
+      <h1>Compare two cities</h1>
+      <p class="lede" id="subtitle">Loading…</p>
+    </div>
+  </section>
+
+  <main id="main" class="wrap">
+    <div class="controls" id="controls"></div>
+
+    <section class="section" aria-labelledby="pair-h">
+      <h2 id="pair-h" class="cmp-title">Side by side</h2>
+      <p class="cmp-summary" id="summary"></p>
+      <div class="table-wrap"><table id="pair-table"><caption class="skip">Two cities compared</caption><thead></thead><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="lic-h">
+      <h2 id="lic-h" class="cmp-title">Licensing in the last 12 months</h2>
+      <p class="note" id="lic-note"></p>
+      <div class="table-wrap"><table id="lic-table"><caption class="skip">License records dated in the last 12 months, by address history</caption><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="county-h">
+      <h2 id="county-h" class="cmp-title">County totals and cities</h2>
+      <div class="table-wrap"><table id="county-table" class="cmp-wide"><caption class="skip">County totals</caption><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <div class="card note" id="notes"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disclaimer">General educational information only. Not legal, tax, licensing, valuation, or financial advice.</p>
+      <p>Source: California Department of Social Services, Community Care Licensing Division, licensing file for residential care facilities for the elderly (CC BY). Administrator names, phone numbers and street addresses are not published.</p>
+      <p><span data-as-of></span> · <a href="methodology.html">How these numbers are made</a></p>
+    </div>
+  </footer>
+</body>
+</html>

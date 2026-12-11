@@ -7,8 +7,8 @@ import pytest
 from pipeline import config
 
 SITE = config.DEFAULT_PATHS.root / "site"
-PAGES = ["index.html", "market.html", "facilities.html", "facility.html", "methodology.html"]
-NAV = [("index.html", "Pulse"), ("market.html", "Market"), ("facilities.html", "Facilities"),
+PAGES = ["index.html", "market.html", "compare.html", "facilities.html", "facility.html", "methodology.html"]
+NAV = [("index.html", "Pulse"), ("market.html", "Market"), ("compare.html", "Compare Cities"), ("facilities.html", "Facilities"),
        ("methodology.html", "Methodology")]
 DISCLAIMER = "General educational information only. Not legal, tax, licensing, valuation, or financial advice."
 # Code-level markers of common trackers and ad tags (plain words like "analytics" may appear in page prose).
@@ -192,9 +192,9 @@ def test_compare_with_and_trends_use_history_and_own_charts():
 def test_every_page_keeps_search_engines_out_and_shows_only_inside_rcfe_deal_room_sites():
     import glob
     pages = sorted(glob.glob("site/*.html"))
-    # Five Market Watch pages plus map.html (Market Map preview) and weekly-movers.html (Weekly Movers), each its
+    # Six Market Watch pages (incl. compare.html) plus map.html (Market Map preview) and weekly-movers.html, each its
     # own frame on rcfedealroom.com.
-    assert len(pages) == 7
+    assert len(pages) == 8
     for f in pages:
         s = open(f, encoding="utf-8").read()
         assert '<meta name="robots" content="noindex, nofollow">' in s, f

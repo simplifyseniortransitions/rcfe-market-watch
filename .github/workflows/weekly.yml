@@ -114,6 +114,18 @@ jobs:
         continue-on-error: ${{ steps.when.outputs.loud != 'true' }}
         run: python -m pipeline.run
 
+      # Compare Cities page (site/compare.html): city totals and 12-month licensing counts, built from the saved
+      # snapshots and last week's saved locations. Counts only: addresses stay private. A failure here keeps last
+      # week's compare-cities.json and can't stop the weekly publish.
+      - name: Compare Cities data
+        id: cities
+        if: steps.pipeline.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p geocache
+          cp -p private-data/geocache/*.csv geocache/ 2>/dev/null || echo "No saved geocode cache yet."
+          python -m pipeline.compare_cities
+
       - name: Run the automated tests on the new data
         id: tests
         if: steps.pipeline.outcome == 'success'
