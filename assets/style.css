@@ -205,3 +205,30 @@ dl.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
 /* Opened outside RCFE Deal Room's sites (see assets/guard.js): only the note pointing to rcfedealroom.com shows. */
 html.outside body > :not(.outside-note) { display: none !important; }
 .outside-note { max-width: 640px; margin: 64px auto; padding: 0 16px; }
+
+/* Compare Cities */
+.cmp-title { margin-top: 8px; }
+.cmp-summary { font-weight: 600; color: var(--navy, #092d4c); }
+.cmp-summary .note { display: block; font-weight: 400; }
+#city-table tr.hl th, #city-table tr.hl td { background: #fbf6e8; }
+#city-table th small { color: #6b7785; font-weight: 400; }
+table.cmp-wide th, table.cmp-wide td { white-space: normal; padding: 8px 10px; font-size: 14px; }
+table.cmp-wide thead th { font-size: 12.5px; line-height: 1.25; vertical-align: bottom; }
+.county-row { cursor: pointer; }
+.county-row:hover th, .county-row:hover td, .county-row.open th, .county-row.open td { background: #eef3f8; }
+.county-toggle { all: unset; cursor: pointer; font-weight: 700; color: var(--heading, #092d4c); display: inline-flex; gap: 6px; align-items: center; }
+.county-toggle:focus-visible, button.sort:focus-visible, button.pick:focus-visible { outline: 2px solid var(--accent, #1d5fa8); outline-offset: 2px; }
+.county-detail > td { padding: 8px 0 16px; background: #f7f9fb; }
+.table-wrap.nested { margin: 0 8px; box-shadow: none; }
+button.sort { all: unset; cursor: pointer; }
+.city-table tr.unknown th { font-style: italic; }
+button.pick { font: inherit; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--accent, #1d5fa8); background: #fff; color: var(--accent, #1d5fa8); cursor: pointer; white-space: nowrap; }
+button.pick.on { background: var(--accent, #1d5fa8); color: #fff; cursor: default; }
+.cmp-summary .picked { display: block; color: var(--accent, #1d5fa8); }
+.city-table td.num, #county-table td.num { white-space: nowrap; }
+button.pick:disabled { opacity: 1; }
+#pair-table th, #lic-table th { white-space: normal; }
+@media (max-width: 600px) {
+  #pair-table th, #pair-table td, #lic-table th, #lic-table td { padding: 8px 6px; font-size: 13px; }
+  #pair-table th[scope="row"] { min-width: 120px; }
+}
