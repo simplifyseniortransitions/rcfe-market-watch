@@ -202,6 +202,28 @@ jobs:
           git push -q origin "${commit}:refs/heads/gh-pages"
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages will rebuild on its own."
 
+      # Members' Compare markets file (community site): area totals and change reasons only, no names, addresses
+      # or locations. Built from the same snapshots and locations as the members' map; runs after the map step
+      # succeeds and can't affect Market Watch, the map or the preview. A failure keeps last week's file.
+      - name: Members' compare file
+        id: compare
+        if: steps.map.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.MAP_R2_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          MAP_BUCKET: ${{ vars.MAP_BUCKET }}
+        run: |
+          python -m pipeline.compare
+          if [ -z "$MAP_BUCKET" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "No storage bucket set up; the compare file was built but not uploaded."
+            exit 0
+          fi
+          key=$(python -c "import json; print(json.load(open('mapbuild/compare/current.json'))['key'])")
+          # The weekly version first, then the pointer, so members never see a pointer to a missing file.
+          npx --yes wrangler@4.158.0 r2 object put "$MAP_BUCKET/$key" --file "mapbuild/$key" --content-type application/json --remote
+          npx --yes wrangler@4.158.0 r2 object put "$MAP_BUCKET/compare/current.json" --file mapbuild/compare/current.json --content-type application/json --remote
+
       # California RCFE Weekly Movers: a DRAFT report only. It runs after Market Watch, the members' map and the
       # map preview are published and can't affect them: it reads the saved snapshots and writes only to the
       # private data repository's movers/ folder. Nothing is published; each report is approved by hand on
