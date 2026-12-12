@@ -38,7 +38,8 @@ BANDS = [("1_6", "1–6", 1, 6), ("7_15", "7–15", 7, 15), ("16_49", "16–49",
 SCOPES = {"regular": "Regular RCFEs (no CCRCs)", "all": "All RCFEs, including CCRCs"}
 POINTS = [("30", 30), ("90", 90)]
 TOLERANCE = 7
-FOCUS_COUNTIES = ["SAN JOAQUIN", "CONTRA COSTA", "ALAMEDA"]
+FOCUS_COUNTIES = ["SAN JOAQUIN", "CONTRA COSTA", "ALAMEDA", "SOLANO", "SACRAMENTO", "SANTA CLARA", "SAN MATEO",
+                  "SAN FRANCISCO", "MARIN", "NAPA", "SONOMA", "SANTA CRUZ"]
 DEFAULTS = [("SAN JOAQUIN", "MANTECA"), ("CONTRA COSTA", "CONCORD")]
 LICENSE_CLASSES = ["new_site", "prior_address", "unclear"]
 # The order of the numbers stored for each (scope, band) of a city.

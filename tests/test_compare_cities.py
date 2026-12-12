@@ -121,3 +121,10 @@ def test_county_rows_expand_with_sortable_city_tables_and_compare_buttons():
     js = (ROOT / "site" / "assets" / "compare.js").read_text()
     for phrase in ('"aria-expanded"', '"aria-sort"', "Compare", "City unknown", "County total", "verified zero"):
         assert phrase in js, phrase
+
+
+def test_county_list_covers_bay_area_and_valley():
+    from pipeline.compare_cities import FOCUS_COUNTIES
+    assert FOCUS_COUNTIES[:3] == ["SAN JOAQUIN", "CONTRA COSTA", "ALAMEDA"]
+    assert set(FOCUS_COUNTIES) == {"SAN JOAQUIN", "CONTRA COSTA", "ALAMEDA", "SOLANO", "SACRAMENTO", "SANTA CLARA",
+                                   "SAN MATEO", "SAN FRANCISCO", "MARIN", "NAPA", "SONOMA", "SANTA CRUZ"}
