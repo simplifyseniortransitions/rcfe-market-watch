@@ -1,0 +1,175 @@
+{
+  "schema": "weekly-movers-public/1",
+  "label": "California RCFE Weekly Movers",
+  "status": "approved",
+  "report_id": "wm-2026-12-13-r1",
+  "version": 1,
+  "reporting_period": {
+    "previous_source_date": "2026-12-06",
+    "current_source_date": "2026-12-13",
+    "days": 7
+  },
+  "current_source_date": "2026-12-13",
+  "previous_source_date": "2026-12-06",
+  "processing_date": "2026-12-15T05:40:52+00:00",
+  "approval_date": "2026-12-15T15:38:40+00:00",
+  "methodology_version": "1.1",
+  "methodology": {
+    "id": "weekly-movers-methodology-1.1",
+    "summary": [
+      "Compares the two most recent weekly CDSS Residential Care Facilities for the Elderly files, about 7 days apart.",
+      "Active records are those with Facility Status Licensed or On Probation.",
+      "Recorded licensed capacity is the sum of Facility Capacity for active records: the license limit, not occupancy.",
+      "Cities are CDSS mailing cities with known spelling errors corrected; counties are CDSS county labels.",
+      "Percentages are shown only when the previous value is 10 or more.",
+      "Records that need verification are left out until checked, and so is any city or county whose change includes one of them. Statewide totals are shown exactly as CDSS reports them."
+    ]
+  },
+  "supersedes": null,
+  "statewide": {
+    "previous_active": 8666,
+    "current_active": 8691,
+    "net_active_change": 25,
+    "newly_observed": 32,
+    "no_longer_active": 7,
+    "previous_capacity": 213972,
+    "current_capacity": 214252,
+    "net_capacity_change": 280,
+    "counties_affected": 15,
+    "cities_affected": 35
+  },
+  "movers": {
+    "city_count_increases": [
+      {
+        "area": "NORTH HOLLYWOOD",
+        "county": "LOS ANGELES",
+        "previous_count": 70,
+        "current_count": 72,
+        "count_change": 2,
+        "count_pct": 2.9,
+        "previous_capacity": 551,
+        "current_capacity": 563,
+        "capacity_change": 12,
+        "capacity_pct": 2.2
+      },
+      {
+        "area": "BENICIA",
+        "county": "SOLANO",
+        "previous_count": 5,
+        "current_count": 6,
+        "count_change": 1,
+        "count_pct": null,
+        "previous_capacity": 30,
+        "current_capacity": 36,
+        "capacity_change": 6,
+        "capacity_pct": 20.0
+      },
+      {
+        "area": "CANYON COUNTRY",
+        "county": "LOS ANGELES",
+        "previous_count": 5,
+        "current_count": 6,
+        "count_change": 1,
+        "count_pct": null,
+        "previous_capacity": 30,
+        "current_capacity": 36,
+        "capacity_change": 6,
+        "capacity_pct": 20.0
+      }
+    ],
+    "city_count_decreases": [
+      {
+        "area": "ORANGEVALE",
+        "county": "SACRAMENTO",
+        "previous_count": 48,
+        "current_count": 47,
+        "count_change": -1,
+        "count_pct": -2.1,
+        "previous_capacity": 822,
+        "current_capacity": 816,
+        "capacity_change": -6,
+        "capacity_pct": -0.7
+      },
+      {
+        "area": "TORRANCE",
+        "county": "LOS ANGELES",
+        "previous_count": 91,
+        "current_count": 90,
+        "count_change": -1,
+        "count_pct": -1.1,
+        "previous_capacity": 1330,
+        "current_capacity": 1324,
+        "capacity_change": -6,
+        "capacity_pct": -0.5
+      },
+      {
+        "area": "VALLEJO",
+        "county": "SOLANO",
+        "previous_count": 64,
+        "current_count": 63,
+        "count_change": -1,
+        "count_pct": -1.6,
+        "previous_capacity": 791,
+        "current_capacity": 785,
+        "capacity_change": -6,
+        "capacity_pct": -0.8
+      }
+    ],
+    "county_capacity_increases": [
+      {
+        "area": "ALAMEDA",
+        "county": "ALAMEDA",
+        "previous_count": 246,
+        "current_count": 247,
+        "count_change": 1,
+        "count_pct": 0.4,
+        "previous_capacity": 9213,
+        "current_capacity": 9393,
+        "capacity_change": 180,
+        "capacity_pct": 2.0
+      },
+      {
+        "area": "ORANGE",
+        "county": "ORANGE",
+        "previous_count": 1136,
+        "current_count": 1138,
+        "count_change": 2,
+        "count_pct": 0.2,
+        "previous_capacity": 25225,
+        "current_capacity": 25237,
+        "capacity_change": 12,
+        "capacity_pct": 0.0
+      },
+      {
+        "area": "EL DORADO",
+        "county": "EL DORADO",
+        "previous_count": 36,
+        "current_count": 37,
+        "count_change": 1,
+        "count_pct": 2.8,
+        "previous_capacity": 876,
+        "current_capacity": 882,
+        "capacity_change": 6,
+        "capacity_pct": 0.7
+      }
+    ],
+    "county_capacity_decreases": [
+      {
+        "area": "SAN FRANCISCO",
+        "county": "SAN FRANCISCO",
+        "previous_count": 51,
+        "current_count": 51,
+        "count_change": 0,
+        "count_pct": 0.0,
+        "previous_capacity": 3391,
+        "current_capacity": 3383,
+        "capacity_change": -8,
+        "capacity_pct": -0.2
+      }
+    ]
+  },
+  "city_note": "City = the CDSS mailing city with known spelling errors corrected; not the Census place used by the Top California RCFE Markets rankings.",
+  "disclaimer": "These are changes observed in the latest California CDSS dataset. A newly observed record does not necessarily mean a facility opened this week, and a record no longer appearing as active does not by itself confirm that the facility closed.",
+  "full_disclaimer": "California RCFE Weekly Movers reports changes observed between two weekly California Department of Social Services (CDSS) Community Care Licensing files. A newly observed record does not necessarily mean a facility opened, and a record no longer appearing as active does not by itself confirm that a facility closed. Recorded licensed capacity is the license limit, not occupancy. Facility counts and changes do not show market saturation, demand, occupancy, profitability or investment quality. Record errors can only be corrected by CDSS. General education only; not legal, financial or investment advice.",
+  "source_name": "California Department of Social Services, Community Care Licensing Division: Residential Care Facilities for the Elderly licensing file (CC BY)"
+}
